@@ -1,10 +1,15 @@
 <script>
+
+    //Creo variables 
     let felicidad = ["❤️", "❤️", "❤️", "❤️"]
     let alimentosDisponibles = []
     let establo = ["💩", "💩", "💩", "💩"]
     let opciones = ""
     let opcionesAlimento = ""
     let iteracion = 0
+    const CONDICION_ALIMENTAR_ANIMALES = 3
+    const CONDICION_ACUMULACION_ESTIERCOL = 3
+
 
     alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo)
 
@@ -13,12 +18,14 @@
         opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒")
     }
 
-
     while (opciones != "5") {
         if (opciones == "1") {
 
-            if (establo.length <= 3) {
+            if (establo.length <= CONDICION_ALIMENTAR_ANIMALES) {
                 opcionesAlimento = prompt("Elige una de las siguinetes opciones: \n1 = Forraje 🌾 \n2 = Fruta 🍎")
+                while (opcionesAlimento != "1" && opcionesAlimento != "2") {
+                    opcionesAlimento = prompt("Elige una de las siguinetes opciones: \n1 = Forraje 🌾 \n2 = Fruta 🍎")
+                }
                 if (opcionesAlimento == "1") {
                     alimentosDisponibles.pop()
 
@@ -35,10 +42,16 @@
             }
         } else if (opciones == "2") {
 
-            if (felicidad.length < 4) {
-                felicidad.push("❤️")
+            if (establo.length <= CONDICION_ALIMENTAR_ANIMALES) {
+
+                if (felicidad.length < 4) {
+                    felicidad.push("❤️")
+                }
+                alimentosDisponibles.pop()
+
+            } else {
+                alert("El establo está demasiado sucio, debe limpiarlo antes de jugar con los animales.")
             }
-            alimentosDisponibles.pop()
 
         } else if (opciones == "3") {
 
@@ -54,7 +67,7 @@
 
         }
         iteracion++
-        if (iteracion == 3) {
+        if (iteracion == CONDICION_ACUMULACION_ESTIERCOL) {
             establo.push("💩")
             felicidad.pop()
         }
