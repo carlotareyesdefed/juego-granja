@@ -1,6 +1,6 @@
 <script>
     let felicidad = ["❤️", "❤️", "❤️", "❤️"]
-    let alimentosDisponibles = []
+    let alimentosDisponibles = ["🌾", "🌾", "🌾", "🌾"]
     let establo = ["💩", "💩", "💩", "💩"]
     let opciones = ""
     let opcionesAlimento = ""
@@ -33,6 +33,11 @@
         }
         alimentosDisponibles.pop()
 
+    } else if (opciones == "3") {
+
+        while (establo.length > 0) {
+            establo.pop()
+        }
     }
 
 </script>
