@@ -2,20 +2,23 @@
 
     //Creo variables 
     let felicidad = ["❤️", "❤️", "❤️", "❤️"]
-    let alimentosDisponibles = []
+    let alimentosDisponibles = ["🌾", "🌾", "🌾", "🌾"]
     let establo = ["💩", "💩", "💩", "💩"]
     let opciones = ""
     let opcionesAlimento = ""
     let iteracion = 0
     const CONDICION_ALIMENTAR_ANIMALES = 3
     const CONDICION_ACUMULACION_ESTIERCOL = 3
+    const MAX_FELICIDAD = 4
+    const MAX_ALIMENTOS = 4
+    const MAX_ESTIERCOL = 6
 
 
     alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo)
 
-    opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = SALIR DEL JUEGO 🎮 ")
+    opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = 🎮 SALIR DEL JUEGO 🎮")
     while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4") {
-        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒")
+        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = 🎮 SALIR DEL JUEGO 🎮")
     }
 
     while (opciones != "5") {
@@ -40,11 +43,12 @@
             } else {
                 alert("El establo está demasiado sucio, debe limpiarlo antes de alimentar a los animales.")
             }
+
         } else if (opciones == "2") {
 
             if (establo.length <= CONDICION_ALIMENTAR_ANIMALES) {
 
-                if (felicidad.length < 4) {
+                if (felicidad.length < MAX_FELICIDAD) {
                     felicidad.push("❤️")
                 }
                 alimentosDisponibles.pop()
@@ -58,23 +62,27 @@
             while (establo.length > 0) {
                 establo.pop()
             }
+            alert("El establo está limpio.")
+
         } else {
 
-            while (alimentosDisponibles.length < 4) {
+            while (alimentosDisponibles.length < MAX_ALIMENTOS) {
 
                 alimentosDisponibles.push("🌾")
             }
 
         }
+        alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo)
+
         iteracion++
-        if (iteracion == CONDICION_ACUMULACION_ESTIERCOL) {
+        if (iteracion % CONDICION_ACUMULACION_ESTIERCOL == 0 && establo.length < MAX_ESTIERCOL) {
             establo.push("💩")
             felicidad.pop()
         }
 
-        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒")
+        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = 🎮 SALIR DEL JUEGO 🎮")
         while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4") {
-            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒")
+            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n 5 = 🎮 SALIR DEL JUEGO 🎮")
         }
     }
 
