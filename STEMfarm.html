@@ -1,6 +1,6 @@
 <script>
     let felicidad = ["❤️", "❤️", "❤️", "❤️"]
-    let alimentosDisponibles = ["🌾", "🌾", "🌾", "🌾"]
+    let alimentosDisponibles = []
     let establo = ["💩", "💩", "💩", "💩"]
     let opciones = ""
     let opcionesAlimento = ""
@@ -23,10 +23,15 @@
                 }
 
             }
-        } else { 
+        } else {
             alert("El establo está demasiado sucio, debe limpiarlo antes de alimentar a los animales.")
         }
     } else if (opciones == "2") {
+
+        if (felicidad.length < 4) {
+            felicidad.push
+        }
+        alimentosDisponibles.pop()
 
     }
 
