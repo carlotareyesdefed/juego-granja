@@ -1,11 +1,11 @@
 <script>
     let felicidad = ["❤️", "❤️", "❤️", "❤️"]
-    let alimentosDisponibles = ["🌾", "🌾", "🌾", "🌾"]
+    let alimentosDisponibles = []
     let establo = ["💩", "💩", "💩", "💩"]
     let opciones = ""
     let opcionesAlimento = ""
 
-    alert("\nFelicidad: " + felicidad + "\nAlimentos disonibles: " + alimentosDisponibles + "\nEstablo: " + establo)
+    alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo)
 
     opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒")
 
@@ -19,7 +19,7 @@
                 alimentosDisponibles.pop()
 
                 if (felicidad.length < 4) {
-                    felicidad.push
+                    felicidad.push("❤️")
                 }
 
             }
@@ -29,7 +29,7 @@
     } else if (opciones == "2") {
 
         if (felicidad.length < 4) {
-            felicidad.push
+            felicidad.push("❤️")
         }
         alimentosDisponibles.pop()
 
@@ -38,6 +38,13 @@
         while (establo.length > 0) {
             establo.pop()
         }
+    } else {
+
+        while (alimentosDisponibles.length < 4) {
+
+            alimentosDisponibles.push("🌾")
+        }
+
     }
 
 </script>
