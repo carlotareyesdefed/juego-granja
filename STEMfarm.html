@@ -30,22 +30,30 @@
         if (opciones == "1") {
 
             if (establo.length <= CONDICION_ALIMENTAR_ANIMALES) {
-                opcionesAlimento = prompt("Elige una de las siguientes opciones: \n1 = Forraje 🌾 \n2 = Fruta 🍎")
-                while (opcionesAlimento != "1" && opcionesAlimento != "2") {
+
+                if (alimentosDisponibles.length > 0) {
+
                     opcionesAlimento = prompt("Elige una de las siguientes opciones: \n1 = Forraje 🌾 \n2 = Fruta 🍎")
-                }
-                if (opcionesAlimento == "1") {
-                    alimentosDisponibles.pop()
-                    alert("Has alimentado a los animales con forraje 🌾. ¡Están contentos!")
-
-                } else {
-                    alimentosDisponibles.pop()
-
-                    if (felicidad.length < MAX_FELICIDAD) {
-                        felicidad.push("❤️")
+                    while (opcionesAlimento != "1" && opcionesAlimento != "2") {
+                        opcionesAlimento = prompt("Elige una de las siguientes opciones: \n1 = Forraje 🌾 \n2 = Fruta 🍎")
                     }
-                    alert("Has alimentado a los animales con fruta 🍎. Su felicidad ha aumentado ❤️")
 
+                    if (opcionesAlimento == "1") {
+
+                        alimentosDisponibles.pop()
+                        alert("Has alimentado a los animales con forraje 🌾. ¡Están contentos!")
+
+                    } else {
+                        alimentosDisponibles.pop()
+
+                        if (felicidad.length < MAX_FELICIDAD) {
+                            felicidad.push("❤️")
+                        }
+                        alert("Has alimentado a los animales con fruta 🍎. Su felicidad ha aumentado ❤️")
+
+                    }
+                } else {
+                    alert("No hay alimentos disponibles")
                 }
             } else {
                 alert("El establo está demasiado sucio, debe limpiarlo antes de alimentar a los animales.")
@@ -70,11 +78,14 @@
             // Opción 3 → Limpiar el establo
         } else if (opciones == "3") {
 
-            while (establo.length > 0) {
-                establo.pop()
+            if (establo.length > 0) {
+                while (establo.length > 0) {
+                    establo.pop()
+                }
+                alert("Has limpiado el establo 💩. ¡Todo está reluciente!")
+            } else {
+                alert("El establo ya estaba limpio 🧹. ¡Buen trabajo!")
             }
-            alert("El establo ya está limpio 🧹. ¡Buen trabajo manteniendo la granja ordenada!")
-
             // Opción 4 → Comprar comida
         } else {
 
@@ -102,5 +113,7 @@
             opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n 5 = 🎮 SALIR DEL JUEGO 🎮")
         }
     }
+    // Mensaje final cuando el jugador decide salir del juego
+    alert("Gracias por jugar a STEMFarm 🎮. ¡Hasta la próxima!")
 
 </script>
