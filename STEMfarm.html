@@ -4,47 +4,65 @@
     let establo = ["💩", "💩", "💩", "💩"]
     let opciones = ""
     let opcionesAlimento = ""
+    let iteracion = 0
 
     alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo)
 
-    opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒")
+    opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = SALIR DEL JUEGO 🎮 ")
+    while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4") {
+        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒")
+    }
 
-    if (opciones == "1") {
-        if (establo.length <= 3) {
-            opcionesAlimento = prompt("Elige una de las siguinetes opciones: \n1 = Forraje 🌾 \n2 = Fruta 🍎")
-            if (opcionesAlimento == "1") {
-                alimentosDisponibles.pop()
 
-            } else {
-                alimentosDisponibles.pop()
+    while (opciones != "5") {
+        if (opciones == "1") {
 
-                if (felicidad.length < 4) {
-                    felicidad.push("❤️")
+            if (establo.length <= 3) {
+                opcionesAlimento = prompt("Elige una de las siguinetes opciones: \n1 = Forraje 🌾 \n2 = Fruta 🍎")
+                if (opcionesAlimento == "1") {
+                    alimentosDisponibles.pop()
+
+                } else {
+                    alimentosDisponibles.pop()
+
+                    if (felicidad.length < 4) {
+                        felicidad.push("❤️")
+                    }
+
                 }
+            } else {
+                alert("El establo está demasiado sucio, debe limpiarlo antes de alimentar a los animales.")
+            }
+        } else if (opciones == "2") {
 
+            if (felicidad.length < 4) {
+                felicidad.push("❤️")
+            }
+            alimentosDisponibles.pop()
+
+        } else if (opciones == "3") {
+
+            while (establo.length > 0) {
+                establo.pop()
             }
         } else {
-            alert("El establo está demasiado sucio, debe limpiarlo antes de alimentar a los animales.")
+
+            while (alimentosDisponibles.length < 4) {
+
+                alimentosDisponibles.push("🌾")
+            }
+
         }
-    } else if (opciones == "2") {
-
-        if (felicidad.length < 4) {
-            felicidad.push("❤️")
-        }
-        alimentosDisponibles.pop()
-
-    } else if (opciones == "3") {
-
-        while (establo.length > 0) {
-            establo.pop()
-        }
-    } else {
-
-        while (alimentosDisponibles.length < 4) {
-
-            alimentosDisponibles.push("🌾")
+        iteracion++
+        if (iteracion == 3) {
+            establo.push("💩")
+            felicidad.pop()
         }
 
+        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒")
+        while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4") {
+            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒")
+        }
     }
 
 </script>
