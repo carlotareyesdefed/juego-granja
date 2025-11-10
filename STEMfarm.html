@@ -6,7 +6,7 @@
     let iteracion = 0
 
     // Constantes para las condiciones del juego
-    const CONDICION_ALIMENTAR_ANIMALES = 3
+    const LIMITE_ESTIERCOL_INTERACCION = 3
     const CONDICION_ACUMULACION_ESTIERCOL = 3
     const MAX_FELICIDAD = 4
     const MAX_ALIMENTOS = 4
@@ -45,8 +45,10 @@
         // Opción 1 → Alimentar a los animales
         if (opciones == "1") {
 
-            if (establo.length <= CONDICION_ALIMENTAR_ANIMALES) {
+            // Solo se puede alimentar si el establo tiene 3 o menos 💩
+            if (establo.length <= LIMITE_ESTIERCOL_INTERACCION) {
 
+                // Solo se puede alimentar si hay alimentos disponibles
                 if (alimentosDisponibles.length > MIN_ALIMENTOS) {
 
                     opcionesAlimento = prompt("Elige una de las siguientes opciones: \n1 = Forraje 🌾 \n2 = Fruta 🍎")
@@ -54,11 +56,13 @@
                         opcionesAlimento = prompt("Elige una de las siguientes opciones: \n1 = Forraje 🌾 \n2 = Fruta 🍎")
                     }
 
+                    // Si se elige forraje 🌾
                     if (opcionesAlimento == "1") {
 
                         alimentosDisponibles.pop()
                         alert("Has alimentado a los animales con forraje 🌾. ¡Están contentos!")
 
+                        // Si se elige fruta 🍎
                     } else {
                         alimentosDisponibles.pop()
 
@@ -78,7 +82,8 @@
             // Opción 2 → Jugar con los animales
         } else if (opciones == "2") {
 
-            if (establo.length <= CONDICION_ALIMENTAR_ANIMALES) {
+            // Solo se puede jugar si el establo tiene 3 o menos 💩
+            if (establo.length <= LIMITE_ESTIERCOL_INTERACCION) {
 
                 if (felicidad.length < MAX_FELICIDAD) {
                     felicidad.push("❤️")
@@ -95,6 +100,8 @@
         } else if (opciones == "3") {
 
             if (establo.length > MIN_ESTIERCOL) {
+
+                // Elimina todas las 💩
                 while (establo.length > MIN_ESTIERCOL) {
                     establo.pop()
                 }
@@ -105,6 +112,7 @@
             // Opción 4 → Comprar comida
         } else {
 
+            // Repone la comida hasta el máximo
             while (alimentosDisponibles.length < MAX_ALIMENTOS) {
 
                 alimentosDisponibles.push("🌾")
