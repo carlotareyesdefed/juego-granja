@@ -1,18 +1,34 @@
 <script>
 
-    //Creo variables principales del estado de la granja
-    let felicidad = ["❤️", "❤️", "❤️", "❤️"]
-    let alimentosDisponibles = ["🌾", "🌾", "🌾", "🌾"]
-    let establo = ["💩", "💩", "💩", "💩"]
+    // Variables de control del juego
     let opciones = ""
     let opcionesAlimento = ""
     let iteracion = 0
-    // Declaro constantes para las condiciones del juego
+
+    // Constantes para las condiciones del juego
     const CONDICION_ALIMENTAR_ANIMALES = 3
     const CONDICION_ACUMULACION_ESTIERCOL = 3
     const MAX_FELICIDAD = 4
     const MAX_ALIMENTOS = 4
     const MAX_ESTIERCOL = 6
+    const MIN_FELICIDAD = 0
+    const MIN_ALIMENTOS = 0
+    const MIN_ESTIERCOL = 0
+
+
+    //Variables principales del estado inicial de la granja
+    let felicidad = []
+    for (let i = 0; i < MAX_FELICIDAD; i++) {
+        felicidad.push("❤️")
+    }
+    let alimentosDisponibles = []
+    for (let i = 0; i < MAX_ALIMENTOS; i++) {
+        alimentosDisponibles.push("🌾")
+    }
+    let establo = []
+    for (let i = 0; i < MAX_ESTIERCOL; i++) {
+        establo.push("💩")
+    }
 
     // Muestro el estado inicial de la granja
     alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo)
@@ -31,7 +47,7 @@
 
             if (establo.length <= CONDICION_ALIMENTAR_ANIMALES) {
 
-                if (alimentosDisponibles.length > 0) {
+                if (alimentosDisponibles.length > MIN_ALIMENTOS) {
 
                     opcionesAlimento = prompt("Elige una de las siguientes opciones: \n1 = Forraje 🌾 \n2 = Fruta 🍎")
                     while (opcionesAlimento != "1" && opcionesAlimento != "2") {
@@ -78,8 +94,8 @@
             // Opción 3 → Limpiar el establo
         } else if (opciones == "3") {
 
-            if (establo.length > 0) {
-                while (establo.length > 0) {
+            if (establo.length > MIN_ESTIERCOL) {
+                while (establo.length > MIN_ESTIERCOL) {
                     establo.pop()
                 }
                 alert("Has limpiado el establo 💩. ¡Todo está reluciente!")
@@ -101,9 +117,9 @@
 
         // Cada 3 turnos, se acumula una 💩 y baja la felicidad
         iteracion++
-        if (iteracion % CONDICION_ACUMULACION_ESTIERCOL == 0 && establo.length < MAX_ESTIERCOL) {
-            establo.push("💩")
-            felicidad.pop()
+        if (iteracion % CONDICION_ACUMULACION_ESTIERCOL == 0) {
+            if (establo.length < MAX_ESTIERCOL) establo.push("💩")
+            if (felicidad.length > MIN_FELICIDAD) felicidad.pop()
             alert("Ha pasado el tiempo 🕐. El establo se ha ensuciado y los animales están un poco menos felices.")
         }
 
