@@ -5,6 +5,9 @@
     let opcionesAlimento = ""
     let iteracion = 0
 
+    //Variables de la granja
+    let salud = ""
+
     // Constantes para las condiciones del juego
     const LIMITE_ESTIERCOL_INTERACCION = 3
     const CONDICION_ACUMULACION_ESTIERCOL = 3
@@ -14,6 +17,7 @@
     const MIN_FELICIDAD = 0
     const MIN_ALIMENTOS = 0
     const MIN_ESTIERCOL = 0
+    const CONDICION_ANIMALES_ENFERMOS = 4
 
 
     //Variables principales del estado inicial de la granja
@@ -26,9 +30,6 @@
         alimentosDisponibles.push("🌾")
     }
     let establo = []
-    for (let i = 0; i < MAX_ESTIERCOL; i++) {
-        establo.push("💩")
-    }
 
     // Muestro el estado inicial de la granja
     alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo)
@@ -120,9 +121,6 @@
             alert("Has comprado comida. El almacén ahora está lleno 🌾🌾🌾🌾.")
         }
 
-        // Muestro el estado actualizado de la granja tras cada acción
-        alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo)
-
         // Cada 3 turnos, se acumula una 💩 y baja la felicidad
         iteracion++
         if (iteracion % CONDICION_ACUMULACION_ESTIERCOL == 0) {
@@ -130,6 +128,18 @@
             if (felicidad.length > MIN_FELICIDAD) felicidad.pop()
             alert("Ha pasado el tiempo 🕐. El establo se ha ensuciado y los animales están un poco menos felices.")
         }
+
+        // Estado de salud de los animales: cada 4 o más 💩 los animales enfermarán.
+        if (establo.length >= CONDICION_ANIMALES_ENFERMOS) {
+
+            salud = "Hay demasiado estiércol acumulado,los animales están enfermos."
+        } else {
+
+            salud = "Los animales están sanos."
+        }
+
+        // Muestro el estado actualizado de la granja tras cada acción
+        alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: ")
 
         // Pido la siguiente acción del jugador
         opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = 🎮 SALIR DEL JUEGO 🎮")
