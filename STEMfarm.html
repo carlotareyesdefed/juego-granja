@@ -10,6 +10,7 @@
     let animales = 0
     let totalAnimales = 0
     let nombreEstablo = prompt("Introduce el nombre que le quieras poner a tu establo:")
+    let animalSano = true
 
     // Constantes para las condiciones del juego
     const LIMITE_ESTIERCOL_INTERACCION = 3
@@ -39,9 +40,9 @@
     alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo + "\nEstado de Salud: " + salud)
 
     // Pido al jugador que elija una acción 
-    opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️")
+    opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
     while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5") {
-        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️")
+        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
     }
 
     // Bucle principal del juego (se repite hasta que el jugador elija salir)
@@ -54,6 +55,21 @@
             animales = animales - (Math.floor(Math.random() * 5) + 1)
         }
         totalAnimales += animales
+
+        // Cada 3 turnos, se acumula una 💩 y baja la felicidad
+        iteracion++
+        if (iteracion % CONDICION_ACUMULACION_ESTIERCOL == 0) {
+            if (establo.length < MAX_ESTIERCOL) establo.push("💩")
+            if (felicidad.length > MIN_FELICIDAD) felicidad.pop()
+            alert("Ha pasado el tiempo 🕐. El establo se ha ensuciado y los animales están un poco menos felices.")
+        }
+
+        // Estado de salud de los animales: cada 4 o más 💩 los animales enfermarán.
+        if (establo.length >= CONDICION_ANIMALES_ENFERMOS) {
+
+            salud = "Los animales están enfermos."
+            animalSano = false
+        }
 
         // Opción 1 → Alimentar a los animales
         if (opciones == "1") {
@@ -77,12 +93,18 @@
 
                         // Si se elige fruta 🍎
                     } else {
-                        alimentosDisponibles.pop()
 
-                        if (felicidad.length < MAX_FELICIDAD) {
-                            felicidad.push("❤️")
+                        if (animalSano == false) {
+                            salud = "Los animales están enfermos y no pueden comer fruta."
+
+                        } else {
+                            alimentosDisponibles.pop()
+
+                            if (felicidad.length < MAX_FELICIDAD) {
+                                felicidad.push("❤️")
+                            }
+                            alert("Has alimentado a los animales con fruta 🍎. Su felicidad ha aumentado ❤️")
                         }
-                        alert("Has alimentado a los animales con fruta 🍎. Su felicidad ha aumentado ❤️")
 
                     }
                 } else {
@@ -96,7 +118,7 @@
         } else if (opciones == "2") {
 
             // Solo se puede jugar si el establo tiene 3 o menos 💩
-            if (establo.length <= LIMITE_ESTIERCOL_INTERACCION) {
+            if (establo.length <= LIMITE_ESTIERCOL_INTERACCION || animalSano) {
 
                 if (felicidad.length < MAX_FELICIDAD) {
                     felicidad.push("❤️")
@@ -106,7 +128,8 @@
                 alert("¡Has jugado con los animales 🐑! Su felicidad ha aumentado ❤️")
 
             } else {
-                alert("El establo está demasiado sucio, debe limpiarlo antes de jugar con los animales.")
+                if (establo.length >= LIMITE_ESTIERCOL_INTERACCION) alert("El establo está demasiado sucio, debe limpiarlo antes de jugar con los animales.")
+                else if (animalSano == false) alert("Los animales están enfermos, debes curarlos antes de jugar con ellos.")
             }
 
             // Opción 3 → Limpiar el establo
@@ -134,36 +157,28 @@
             alert("Has comprado comida. El almacén ahora está lleno 🌾🌾🌾🌾.")
 
             // Opción 5 → Consultar información
-        } else {
+        } else if (opciones == "5") {
 
             alert("Nombre del Establo: " + nombreEstablo + "\nNúmero de Animales: " + totalAnimales)
 
-        }
-
-        // Cada 3 turnos, se acumula una 💩 y baja la felicidad
-        iteracion++
-        if (iteracion % CONDICION_ACUMULACION_ESTIERCOL == 0) {
-            if (establo.length < MAX_ESTIERCOL) establo.push("💩")
-            if (felicidad.length > MIN_FELICIDAD) felicidad.pop()
-            alert("Ha pasado el tiempo 🕐. El establo se ha ensuciado y los animales están un poco menos felices.")
-        }
-
-        // Estado de salud de los animales: cada 4 o más 💩 los animales enfermarán.
-        if (establo.length >= CONDICION_ANIMALES_ENFERMOS) {
-
-            salud = "Hay demasiado estiércol acumulado,los animales están enfermos."
+            // Opción 6 → Curar a los animales
         } else {
+            if (establo.length == 0 && !animalSano) {
+                animalSano = true
+                salud = "¡Los animales están sanos!"
+                alert("¡Has curado a los animales!")
 
-            salud = "¡Los animales están sanos!"
+            }
+
         }
 
         // Muestro el estado actualizado de la granja tras cada acción
         alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud)
 
         // Pido la siguiente acción del jugador
-        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️")
+        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
         while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5") {
-            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n 5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️")
+            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
         }
     }
     // Mensaje final cuando el jugador decide salir del juego
