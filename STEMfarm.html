@@ -41,7 +41,7 @@
 
     // Pido al jugador que elija una acción 
     opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
-    while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5") {
+    while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5" && opciones != "6") {
         opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
     }
 
@@ -52,6 +52,8 @@
         animales = (Math.floor(Math.random() * 10) + 1)
         animales = animales - (Math.floor(Math.random() * 5) + 1)
         while (animales < 0) {
+            animales = 0
+            animales = (Math.floor(Math.random() * 10) + 1)
             animales = animales - (Math.floor(Math.random() * 5) + 1)
         }
         totalAnimales += animales
@@ -94,8 +96,8 @@
                         // Si se elige fruta 🍎
                     } else {
 
-                        if (animalSano == false) {
-                            salud = "Los animales están enfermos y no pueden comer fruta."
+                        if (!animalSano) {
+                            alert("Los animales están enfermos y no pueden comer fruta.")
 
                         } else {
                             alimentosDisponibles.pop()
@@ -167,7 +169,8 @@
                 animalSano = true
                 salud = "¡Los animales están sanos!"
                 alert("¡Has curado a los animales!")
-
+            } else {
+                alert("Los animales ya están sanos, no puedes curarlos.")
             }
 
         }
@@ -177,7 +180,7 @@
 
         // Pido la siguiente acción del jugador
         opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
-        while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5") {
+        while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5" && opciones != "6") {
             opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
         }
     }
