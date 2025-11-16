@@ -7,7 +7,8 @@
 
     //Variables de la granja
     let salud = "¡Los animales están sanos!"
-    let animales = 0
+    let animalesNacen = 0
+    let animalesMueren = 0
     let totalAnimales = 0
     let nombreEstablo = prompt("Introduce el nombre que le quieras poner a tu establo:")
     let animalSano = true
@@ -49,14 +50,12 @@
     while (totalAnimales < CONDICION_FIN_JUEGO) {
 
         // En cada iteración nacen entre 1 y 10 animales y mueren entre 1 y 5 animales.
-        animales = (Math.floor(Math.random() * 10) + 1)
-        animales = animales - (Math.floor(Math.random() * 5) + 1)
-        while (animales < 0) {
-            animales = 0
-            animales = (Math.floor(Math.random() * 10) + 1)
-            animales = animales - (Math.floor(Math.random() * 5) + 1)
+        animalesNacen = (Math.floor(Math.random() * 10) + 1)
+        animalesMueren = (Math.floor(Math.random() * 5) + 1)
+        totalAnimales = totalAnimales + animalesNacen - animalesMueren
+        if (totalAnimales < 0) {
+            totalAnimales = 0
         }
-        totalAnimales += animales
 
         // Cada 3 turnos, se acumula una 💩 y baja la felicidad
         iteracion++
@@ -119,8 +118,8 @@
             // Opción 2 → Jugar con los animales
         } else if (opciones == "2") {
 
-            // Solo se puede jugar si el establo tiene 3 o menos 💩
-            if (establo.length <= LIMITE_ESTIERCOL_INTERACCION || animalSano) {
+            // Solo se puede jugar si el establo tiene 3 o menos 💩 y si los animales están sanos
+            if (establo.length <= LIMITE_ESTIERCOL_INTERACCION && animalSano) {
 
                 if (felicidad.length < MAX_FELICIDAD) {
                     felicidad.push("❤️")
@@ -131,7 +130,7 @@
 
             } else {
                 if (establo.length >= LIMITE_ESTIERCOL_INTERACCION) alert("El establo está demasiado sucio, debe limpiarlo antes de jugar con los animales.")
-                else if (animalSano == false) alert("Los animales están enfermos, debes curarlos antes de jugar con ellos.")
+                else if (!animalSano) alert("Los animales están enfermos, debes curarlos antes de jugar con ellos.")
             }
 
             // Opción 3 → Limpiar el establo
