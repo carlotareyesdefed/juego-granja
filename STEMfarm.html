@@ -9,6 +9,7 @@
     let salud = "¡Los animales están sanos!"
     let animales = 0
     let totalAnimales = 0
+    let nombreEstablo = prompt("Introduce el nombre que le quieras poner a tu establo:")
 
     // Constantes para las condiciones del juego
     const LIMITE_ESTIERCOL_INTERACCION = 3
@@ -20,6 +21,7 @@
     const MIN_ALIMENTOS = 0
     const MIN_ESTIERCOL = 0
     const CONDICION_ANIMALES_ENFERMOS = 4
+    const CONDICION_FIN_JUEGO = 99
 
 
     //Variables principales del estado inicial de la granja
@@ -34,16 +36,16 @@
     let establo = []
 
     // Muestro el estado inicial de la granja
-    alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de animales: " + totalAnimales)
+    alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo + "\nEstado de Salud: " + salud)
 
     // Pido al jugador que elija una acción 
-    opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = 🎮 SALIR DEL JUEGO 🎮")
+    opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️")
     while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5") {
-        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = 🎮 SALIR DEL JUEGO 🎮")
+        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️")
     }
 
     // Bucle principal del juego (se repite hasta que el jugador elija salir)
-    while (opciones != "5") {
+    while (totalAnimales < CONDICION_FIN_JUEGO) {
 
         // Opción 1 → Alimentar a los animales
         if (opciones == "1") {
@@ -112,8 +114,9 @@
             } else {
                 alert("El establo ya estaba limpio 🧹. ¡Buen trabajo!")
             }
+
             // Opción 4 → Comprar comida
-        } else {
+        } else if (opciones = "4") {
 
             // Repone la comida hasta el máximo
             while (alimentosDisponibles.length < MAX_ALIMENTOS) {
@@ -121,6 +124,12 @@
                 alimentosDisponibles.push("🌾")
             }
             alert("Has comprado comida. El almacén ahora está lleno 🌾🌾🌾🌾.")
+
+            // Opción 5 → Consultar información
+        } else {
+
+            alert("\nNombre del Establo: " + nombreEstablo + " Número de Animales: " + totalAnimales)
+
         }
 
         // Cada 3 turnos, se acumula una 💩 y baja la felicidad
@@ -145,12 +154,12 @@
         totalAnimales += animales
 
         // Muestro el estado actualizado de la granja tras cada acción
-        alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de animales: " + totalAnimales)
+        alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud)
 
         // Pido la siguiente acción del jugador
-        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = 🎮 SALIR DEL JUEGO 🎮")
+        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n 5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️")
         while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5") {
-            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n 5 = 🎮 SALIR DEL JUEGO 🎮")
+            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n 5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️")
         }
     }
     // Mensaje final cuando el jugador decide salir del juego
