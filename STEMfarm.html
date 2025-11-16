@@ -47,6 +47,14 @@
     // Bucle principal del juego (se repite hasta que el jugador elija salir)
     while (totalAnimales < CONDICION_FIN_JUEGO) {
 
+        // En cada iteración nacen entre 1 y 10 animales y mueren entre 1 y 5 animales.
+        animales = (Math.floor(Math.random() * 10) + 1)
+        animales = animales - (Math.floor(Math.random() * 5) + 1)
+        while (animales < 0) {
+            animales = animales - (Math.floor(Math.random() * 5) + 1)
+        }
+        totalAnimales += animales
+
         // Opción 1 → Alimentar a los animales
         if (opciones == "1") {
 
@@ -116,7 +124,7 @@
             }
 
             // Opción 4 → Comprar comida
-        } else if (opciones = "4") {
+        } else if (opciones == "4") {
 
             // Repone la comida hasta el máximo
             while (alimentosDisponibles.length < MAX_ALIMENTOS) {
@@ -128,7 +136,7 @@
             // Opción 5 → Consultar información
         } else {
 
-            alert("\nNombre del Establo: " + nombreEstablo + " Número de Animales: " + totalAnimales)
+            alert("Nombre del Establo: " + nombreEstablo + "\nNúmero de Animales: " + totalAnimales)
 
         }
 
@@ -148,10 +156,6 @@
 
             salud = "¡Los animales están sanos!"
         }
-        // En cada iteración nacen entre 1 y 10 animales y mueren entre 1 y 5 animales.
-        animales = (Math.floor(Math.random() * 10) + 1)
-        animales = animales - (Math.floor(Math.random() * 5) + 1)
-        totalAnimales += animales
 
         // Muestro el estado actualizado de la granja tras cada acción
         alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud)
