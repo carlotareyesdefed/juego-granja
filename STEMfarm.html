@@ -38,7 +38,7 @@
     let establo = []
 
     // Muestro el estado inicial de la granja
-    alert("\nFelicidad: " + felicidad + "\nAlimentos disponibles: " + alimentosDisponibles + "\nEstablo: " + establo + "\nEstado de Salud: " + salud)
+    alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales)
 
     // Pido al jugador que elija una acción 
     opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
@@ -46,7 +46,7 @@
         opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
     }
 
-    // Bucle principal del juego (se repite hasta que el jugador elija salir)
+    // Bucle principal del juego (se repite hasta que el número de animales llegue a 99)
     while (totalAnimales < CONDICION_FIN_JUEGO) {
 
         // En cada iteración nacen entre 1 y 10 animales y mueren entre 1 y 5 animales.
@@ -175,7 +175,7 @@
         }
 
         // Muestro el estado actualizado de la granja tras cada acción
-        alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud)
+        alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales)
 
         // Pido la siguiente acción del jugador
         opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
@@ -183,7 +183,7 @@
             opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️")
         }
     }
-    // Mensaje final cuando el jugador decide salir del juego
+    // Mensaje final cuando el juego finaliza
     alert("Gracias por jugar a STEMFarm 🎮. ¡Hasta la próxima!")
 
 </script>
