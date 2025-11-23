@@ -10,6 +10,7 @@
     let animalesNacen = 0
     let animalesMueren = 0
     let totalAnimales = 0
+    let numeroAleatorio = 0
     let dinero = 0
     let nombreEstablo = prompt("Introduce el nombre que le quieras poner a tu establo:")
     let animalSano = true
@@ -52,13 +53,10 @@
 
     //Cuatro primeros productos del mercado
     for (let i = 0; i < MAX_PRODUCTOS_MERCADO; i++) {
-        let numeroAleatorio = Math.floor(Math.random() * 8)
+        numeroAleatorio = Math.floor(Math.random() * productosTotales.length)
 
-        for (let j = 0; j < MAX_PRODUCTOS_MERCADO; j++) {
-            while (numeroAleatorio == numerosAleatorios[j]) {
-                j = 0
-                numeroAleatorio = Math.floor(Math.random() * 8)
-            }
+        while (numerosAleatorios.includes(numeroAleatorio)) {
+            numeroAleatorio = Math.floor(Math.random() * productosTotales.length)
         }
         productosMercado.push(productosTotales[numeroAleatorio])
         numerosAleatorios.push(numeroAleatorio)
@@ -217,13 +215,10 @@
                 numerosAleatorios = []
                 preciosMercado = []
                 for (let i = 0; i < MAX_PRODUCTOS_MERCADO; i++) {
-                    let numeroAleatorio = Math.floor(Math.random() * 8)
+                    numeroAleatorio = Math.floor(Math.random() * productosTotales.length)
 
-                    for (let j = 0; j < MAX_PRODUCTOS_MERCADO; j++) {
-                        while (numeroAleatorio == numerosAleatorios[j]) {
-                            j = 0
-                            numeroAleatorio = Math.floor(Math.random() * 8)
-                        }
+                    while (numerosAleatorios.includes(numeroAleatorio)) {
+                        numeroAleatorio = Math.floor(Math.random() * productosTotales.length)
                     }
                     productosMercado.push(productosTotales[numeroAleatorio])
                     numerosAleatorios.push(numeroAleatorio)
@@ -246,7 +241,7 @@
                         } else {
                             inventario.push(productosMercado[0])
                             dinero -= preciosMercado[0]
-                            alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
+                            alert(productosMercado[0] + " se ha añadido a tu inventario 😊")
                         }
                     }
                 } else if (opcionProducto == "1") {
@@ -258,7 +253,7 @@
                         } else {
                             inventario.push(productosMercado[1])
                             dinero -= preciosMercado[1]
-                            alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
+                            alert(productosMercado[1] + " se ha añadido a tu inventario 😊")
                         }
                     }
                 } else if (opcionProducto == "2") {
@@ -270,7 +265,7 @@
                         } else {
                             inventario.push(productosMercado[2])
                             dinero -= preciosMercado[2]
-                            alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
+                            alert(productosMercado[2] + " se ha añadido a tu inventario 😊")
                         }
                     }
                 } else {
@@ -282,7 +277,7 @@
                         } else {
                             inventario.push(productosMercado[3])
                             dinero -= preciosMercado[3]
-                            alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
+                            alert(productosMercado[3] + " se ha añadido a tu inventario 😊")
                         }
                     }
                 }
@@ -306,7 +301,7 @@
                         } else {
                             inventario.push(productosMercado[0])
                             dinero -= preciosMercado[0]
-                            alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
+                            alert(productosMercado[0] + " se ha añadido a tu inventario 😊")
                         }
                     }
                 } else if (opcionProducto == "1") {
@@ -318,7 +313,7 @@
                         } else {
                             inventario.push(productosMercado[1])
                             dinero -= preciosMercado[1]
-                            alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
+                            alert(productosMercado[1] + " se ha añadido a tu inventario 😊")
                         }
                     }
                 } else if (opcionProducto == "2") {
@@ -330,7 +325,7 @@
                         } else {
                             inventario.push(productosMercado[2])
                             dinero -= preciosMercado[2]
-                            alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
+                            alert(productosMercado[2] + " se ha añadido a tu inventario 😊")
                         }
                     }
                 } else {
@@ -342,7 +337,7 @@
                         } else {
                             inventario.push(productosMercado[3])
                             dinero -= preciosMercado[3]
-                            alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
+                            alert(productosMercado[3] + " se ha añadido a tu inventario 😊")
                         }
                     }
                 }
