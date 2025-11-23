@@ -64,7 +64,7 @@
     }
 
     // Muestro el estado inicial de la granja
-    alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales)
+    alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales + "\nDinero: " + dinero + "G" + "\nInventario: " + inventario)
 
     // Pido al jugador que elija una acción 
     opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
@@ -200,14 +200,19 @@
 
             // Opción 7 → Comprar productos
         } else {
+
+            // Si han pasado 5 iteraciones se cambian los productos
             if (iteracion % MAX_ITERACIONES_CAMBIO_PRODUCTOS == 0) {
+                productosMercado = []
+                numerosAleatorios = []
+                preciosMercado = []
                 for (let i = 0; i < MAX_PRODUCTOS_MERCADO; i++) {
-                    let numeroAleatorio = Math.floor(Math.random() * 9)
+                    let numeroAleatorio = Math.floor(Math.random() * 8)
 
                     for (let j = 0; j < MAX_PRODUCTOS_MERCADO; j++) {
                         while (numeroAleatorio == numerosAleatorios[j]) {
                             j = 0
-                            numeroAleatorio = Math.floor(Math.random() * 9)
+                            numeroAleatorio = Math.floor(Math.random() * 8)
                         }
                     }
                     productosMercado.push(productosTotales[numeroAleatorio])
@@ -215,8 +220,10 @@
                     preciosMercado.push(precioProductos[numeroAleatorio])
                 }
 
+                // El jugador elige un producto
+                mensaje = ""
                 for (let i = 0; i < productosMercado.length; i++) {
-                    mensaje += "\n" + [i] + " = " + productosMercado[i]
+                    mensaje += "\n" + i + " = " + productosMercado[i]
                 }
                 opcionProducto = prompt("Elige uno de los siguientes productos: " + mensaje)
 
@@ -224,59 +231,55 @@
                     if (dinero < preciosMercado[0]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        for (let i = 0; i < inventario.length; i++) {
-                            if (productosMercado[0] == inventario[i]) {
-                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
-                            } else {
-                                inventario.push(productosMercado[0])
-                                alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
-                            }
+                        if (inventario.includes(productosMercado[0])) {
+                            alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
+                        } else {
+                            inventario.push(productosMercado[0])
+                            alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
                         }
                     }
                 } else if (opcionProducto == "1") {
                     if (dinero < preciosMercado[1]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        for (let i = 0; i < inventario.length; i++) {
-                            if (productosMercado[1] == inventario[i]) {
-                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
-                            } else {
-                                inventario.push(productosMercado[1])
-                                alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
-                            }
+                        if (inventario.includes(productosMercado[1])) {
+                            alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
+                        } else {
+                            inventario.push(productosMercado[1])
+                            alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
                         }
                     }
                 } else if (opcionProducto == "2") {
                     if (dinero < preciosMercado[2]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        for (let i = 0; i < inventario.length; i++) {
-                            if (productosMercado[2] == inventario[i]) {
-                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
-                            } else {
-                                inventario.push(productosMercado[2])
-                                alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
-                            }
+                        if (inventario.includes(productosMercado[2])) {
+                            alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
+                        } else {
+                            inventario.push(productosMercado[2])
+                            alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
                         }
                     }
                 } else {
                     if (dinero < preciosMercado[3]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        for (let i = 0; i < inventario.length; i++) {
-                            if (productosMercado[3] == inventario[i]) {
-                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
-                            } else {
-                                inventario.push(productosMercado[3])
-                                alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
-                            }
+                        if (inventario.includes(productosMercado[3])) {
+                            alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
+                        } else {
+                            inventario.push(productosMercado[3])
+                            alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
                         }
                     }
                 }
 
+                // Si no han pasado 5 iteraciones se sigue con los mismos productos
             } else {
+
+                // El jugador elige un producto
+                mensaje = ""
                 for (let i = 0; i < productosMercado.length; i++) {
-                    mensaje += "\n" + [i] + " = " + productosMercado[i]
+                    mensaje += "\n" + i + " = " + productosMercado[i]
                 }
                 opcionProducto = prompt("Elige uno de los siguientes productos: " + mensaje)
 
@@ -284,61 +287,52 @@
                     if (dinero < preciosMercado[0]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        for (let i = 0; i < inventario.length; i++) {
-                            if (productosMercado[0] == inventario[i]) {
-                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
-                            } else {
-                                inventario.push(productosMercado[0])
-                                alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
-                            }
+                        if (inventario.includes(productosMercado[0])) {
+                            alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
+                        } else {
+                            inventario.push(productosMercado[0])
+                            alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
                         }
                     }
                 } else if (opcionProducto == "1") {
                     if (dinero < preciosMercado[1]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        for (let i = 0; i < inventario.length; i++) {
-                            if (productosMercado[1] == inventario[i]) {
-                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
-                            } else {
-                                inventario.push(productosMercado[1])
-                                alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
-                            }
+                        if (inventario.includes(productosMercado[1])) {
+                            alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
+                        } else {
+                            inventario.push(productosMercado[1])
+                            alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
                         }
                     }
                 } else if (opcionProducto == "2") {
                     if (dinero < preciosMercado[2]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        for (let i = 0; i < inventario.length; i++) {
-                            if (productosMercado[2] == inventario[i]) {
-                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
-                            } else {
-                                inventario.push(productosMercado[2])
-                                alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
-                            }
+                        if (inventario.includes(productosMercado[2])) {
+                            alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
+                        } else {
+                            inventario.push(productosMercado[2])
+                            alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
                         }
                     }
                 } else {
                     if (dinero < preciosMercado[3]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        for (let i = 0; i < inventario.length; i++) {
-                            if (productosMercado[3] == inventario[i]) {
-                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
-                            } else {
-                                inventario.push(productosMercado[3])
-                                alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
-                            }
+                        if (inventario.includes(productosMercado[3])) {
+                            alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
+                        } else {
+                            inventario.push(productosMercado[3])
+                            alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
                         }
                     }
                 }
-
             }
         }
 
         // Muestro el estado actualizado de la granja tras cada acción
-        alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales)
+        alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales + "\nDinero: " + dinero + "G" + "\nInventario: " + inventario)
 
         // Pido la siguiente acción del jugador
         opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
