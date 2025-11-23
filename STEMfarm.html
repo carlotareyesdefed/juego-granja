@@ -11,7 +11,6 @@
     let animalesMueren = 0
     let totalAnimales = 0
     let dinero = 0
-    let opcionUsuario = 0
     let nombreEstablo = prompt("Introduce el nombre que le quieras poner a tu establo:")
     let animalSano = true
     let productosTotales = ["Bebedero de Agua 🚰 - 200G", "Refugio para Animales 🛖 - 500G", "Juguetes para Animales 🧸 - 150G", "Malla de Sombra 🏖️ - 300G", "Sistema de Riego 💧 - 400G", "Herramientas de Limpieza 🧹 - 100G", "Luz Solar Artificial 💡 - 350G", "Cercado Mejorado 🚧 - 600G"]
@@ -20,6 +19,8 @@
     let inventario = []
     let precioProductos = [200, 500, 150, 300, 400, 100, 350, 600]
     let preciosMercado = []
+    let opcionProducto = ""
+    let mensaje = ""
 
     // Constantes para las condiciones del juego
     const LIMITE_ESTIERCOL_INTERACCION = 3
@@ -49,12 +50,12 @@
 
     //Cuatro primeros productos del mercado
     for (let i = 0; i < MAX_PRODUCTOS_MERCADO; i++) {
-        let numeroAleatorio = Math.floor(Math.random() * 9)
+        let numeroAleatorio = Math.floor(Math.random() * 8)
 
         for (let j = 0; j < MAX_PRODUCTOS_MERCADO; j++) {
             while (numeroAleatorio == numerosAleatorios[j]) {
                 j = 0
-                numeroAleatorio = Math.floor(Math.random() * 9)
+                numeroAleatorio = Math.floor(Math.random() * 8)
             }
         }
         productosMercado.push(productosTotales[numeroAleatorio])
@@ -213,24 +214,76 @@
                     numerosAleatorios.push(numeroAleatorio)
                     preciosMercado.push(precioProductos[numeroAleatorio])
                 }
-                preciosMercado[productosMercado[prompt("Elige uno de los siguientes productos (El 0 corresponde al primer producto, el 1 al segundo, el 2 al tercero y el 3 al cuarto): " + productosMercado)]]
 
-                for (let i = 0; i < preciosMercado.length; i++) {
-                    if (dinero < preciosMercado[i]) {
+                for (let i = 0; i < productosMercado.length; i++) {
+                    mensaje += "\n" + [i] + " = " + productosMercado[i]
+                }
+                opcionProducto = prompt("Elige uno de los siguientes productos: " + mensaje)
+
+                if (opcionProducto == "1") {
+                    if (dinero < preciosMercado[0]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
                         inventario.push()
-                        alert(productosMercado[i] + "se ha añadido a tu inventario 😊")
+                        alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
+                    }
+                } else if (opcionProducto == "2") {
+                    if (dinero < preciosMercado[1]) {
+                        alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
+                    } else {
+                        inventario.push()
+                        alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
+                    }
+                } else if (opcionProducto == "3") {
+                    if (dinero < preciosMercado[2]) {
+                        alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
+                    } else {
+                        inventario.push()
+                        alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
+                    }
+                } else {
+                    if (dinero < preciosMercado[3]) {
+                        alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
+                    } else {
+                        inventario.push()
+                        alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
                     }
                 }
-            } else {
-                opcionUsuario = productosMercado[prompt("Elige uno de los siguientes productos (El 0 corresponde al primer producto, el 1 al segundo, el 2 al tercero y el 3 al cuarto): " + productosMercado)]
 
-                if (dinero < preciosMercado[opcionUsuario]) {
-                    alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
+            } else {
+                for (let i = 0; i < productosMercado.length; i++) {
+                    mensaje += "\n" + [i] + " = " + productosMercado[i]
+                }
+                opcionProducto = prompt("Elige uno de los siguientes productos: " + mensaje)
+
+                if (opcionProducto == "0") {
+                    if (dinero < preciosMercado[0]) {
+                        alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
+                    } else {
+                        inventario.push()
+                        alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
+                    }
+                } else if (opcionProducto == "1") {
+                    if (dinero < preciosMercado[1]) {
+                        alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
+                    } else {
+                        inventario.push()
+                        alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
+                    }
+                } else if (opcionProducto == "2") {
+                    if (dinero < preciosMercado[2]) {
+                        alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
+                    } else {
+                        inventario.push()
+                        alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
+                    }
                 } else {
-                    inventario.push()
-                    alert(productosMercado[opcionUsuario] + "se ha añadido a tu inventario 😊")
+                    if (dinero < preciosMercado[3]) {
+                        alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
+                    } else {
+                        inventario.push()
+                        alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
+                    }
                 }
             }
         }
