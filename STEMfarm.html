@@ -11,6 +11,7 @@
     let animalesMueren = 0
     let totalAnimales = 0
     let dinero = 0
+    let opcionUsuario = 0
     let nombreEstablo = prompt("Introduce el nombre que le quieras poner a tu establo:")
     let animalSano = true
     let productosTotales = ["Bebedero de Agua 🚰 - 200G", "Refugio para Animales 🛖 - 500G", "Juguetes para Animales 🧸 - 150G", "Malla de Sombra 🏖️ - 300G", "Sistema de Riego 💧 - 400G", "Herramientas de Limpieza 🧹 - 100G", "Luz Solar Artificial 💡 - 350G", "Cercado Mejorado 🚧 - 600G"]
@@ -18,6 +19,7 @@
     let numerosAleatorios = []
     let inventario = []
     let precioProductos = [200, 500, 150, 300, 400, 100, 350, 600]
+    let preciosMercado = []
 
     // Constantes para las condiciones del juego
     const LIMITE_ESTIERCOL_INTERACCION = 3
@@ -44,6 +46,21 @@
         alimentosDisponibles.push("🌾")
     }
     let establo = []
+
+    //Cuatro primeros productos del mercado
+    for (let i = 0; i < MAX_PRODUCTOS_MERCADO; i++) {
+        let numeroAleatorio = Math.floor(Math.random() * 9)
+
+        for (let j = 0; j < MAX_PRODUCTOS_MERCADO; j++) {
+            while (numeroAleatorio == numerosAleatorios[j]) {
+                j = 0
+                numeroAleatorio = Math.floor(Math.random() * 9)
+            }
+        }
+        productosMercado.push(productosTotales[numeroAleatorio])
+        numerosAleatorios.push(numeroAleatorio)
+        preciosMercado.push(precioProductos[numeroAleatorio])
+    }
 
     // Muestro el estado inicial de la granja
     alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales)
@@ -194,19 +211,28 @@
                     }
                     productosMercado.push(productosTotales[numeroAleatorio])
                     numerosAleatorios.push(numeroAleatorio)
+                    preciosMercado.push(precioProductos[numeroAleatorio])
                 }
-                alert("Elige uno de los siguientes productos: " + productosMercado)
-                for (let i = 0; i < precioProductos.length)
-                    if (dinero < precioProductos[i]) {
+                preciosMercado[productosMercado[prompt("Elige uno de los siguientes productos (El 0 corresponde al primer producto, el 1 al segundo, el 2 al tercero y el 3 al cuarto): " + productosMercado)]]
+
+                for (let i = 0; i < preciosMercado.length; i++) {
+                    if (dinero < preciosMercado[i]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
+                        inventario.push()
                         alert(productosMercado[i] + "se ha añadido a tu inventario 😊")
                     }
+                }
             } else {
+                opcionUsuario = productosMercado[prompt("Elige uno de los siguientes productos (El 0 corresponde al primer producto, el 1 al segundo, el 2 al tercero y el 3 al cuarto): " + productosMercado)]
 
-                productosMercado
+                if (dinero < preciosMercado[opcionUsuario]) {
+                    alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
+                } else {
+                    inventario.push()
+                    alert(productosMercado[opcionUsuario] + "se ha añadido a tu inventario 😊")
+                }
             }
-
         }
 
         // Muestro el estado actualizado de la granja tras cada acción
