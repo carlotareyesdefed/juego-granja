@@ -200,7 +200,7 @@
 
             // Opción 7 → Comprar productos
         } else {
-            if (iteracion == MAX_ITERACIONES_CAMBIO_PRODUCTOS) {
+            if (iteracion % MAX_ITERACIONES_CAMBIO_PRODUCTOS == 0) {
                 for (let i = 0; i < MAX_PRODUCTOS_MERCADO; i++) {
                     let numeroAleatorio = Math.floor(Math.random() * 9)
 
@@ -220,33 +220,57 @@
                 }
                 opcionProducto = prompt("Elige uno de los siguientes productos: " + mensaje)
 
-                if (opcionProducto == "1") {
+                if (opcionProducto == "0") {
                     if (dinero < preciosMercado[0]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        inventario.push()
-                        alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
+                        for (let i = 0; i < inventario.length; i++) {
+                            if (productosMercado[0] == inventario[i]) {
+                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
+                            } else {
+                                inventario.push(productosMercado[0])
+                                alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
+                            }
+                        }
                     }
-                } else if (opcionProducto == "2") {
+                } else if (opcionProducto == "1") {
                     if (dinero < preciosMercado[1]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        inventario.push()
-                        alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
+                        for (let i = 0; i < inventario.length; i++) {
+                            if (productosMercado[1] == inventario[i]) {
+                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
+                            } else {
+                                inventario.push(productosMercado[1])
+                                alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
+                            }
+                        }
                     }
-                } else if (opcionProducto == "3") {
+                } else if (opcionProducto == "2") {
                     if (dinero < preciosMercado[2]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        inventario.push()
-                        alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
+                        for (let i = 0; i < inventario.length; i++) {
+                            if (productosMercado[2] == inventario[i]) {
+                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
+                            } else {
+                                inventario.push(productosMercado[2])
+                                alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
+                            }
+                        }
                     }
                 } else {
                     if (dinero < preciosMercado[3]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        inventario.push()
-                        alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
+                        for (let i = 0; i < inventario.length; i++) {
+                            if (productosMercado[3] == inventario[i]) {
+                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
+                            } else {
+                                inventario.push(productosMercado[3])
+                                alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
+                            }
+                        }
                     }
                 }
 
@@ -260,31 +284,56 @@
                     if (dinero < preciosMercado[0]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        inventario.push()
-                        alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
+                        for (let i = 0; i < inventario.length; i++) {
+                            if (productosMercado[0] == inventario[i]) {
+                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
+                            } else {
+                                inventario.push(productosMercado[0])
+                                alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
+                            }
+                        }
                     }
                 } else if (opcionProducto == "1") {
                     if (dinero < preciosMercado[1]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        inventario.push()
-                        alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
+                        for (let i = 0; i < inventario.length; i++) {
+                            if (productosMercado[1] == inventario[i]) {
+                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
+                            } else {
+                                inventario.push(productosMercado[1])
+                                alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
+                            }
+                        }
                     }
                 } else if (opcionProducto == "2") {
                     if (dinero < preciosMercado[2]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        inventario.push()
-                        alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
+                        for (let i = 0; i < inventario.length; i++) {
+                            if (productosMercado[2] == inventario[i]) {
+                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
+                            } else {
+                                inventario.push(productosMercado[2])
+                                alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
+                            }
+                        }
                     }
                 } else {
                     if (dinero < preciosMercado[3]) {
                         alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
                     } else {
-                        inventario.push()
-                        alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
+                        for (let i = 0; i < inventario.length; i++) {
+                            if (productosMercado[3] == inventario[i]) {
+                                alert("Ya tienes este obejto en tu inventario, no puedes comprarlo otra vez.")
+                            } else {
+                                inventario.push(productosMercado[3])
+                                alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
+                            }
+                        }
                     }
                 }
+
             }
         }
 
