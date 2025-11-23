@@ -21,6 +21,7 @@
     let preciosMercado = []
     let opcionProducto = ""
     let mensaje = ""
+    let gananciaMonetaria = 0
 
     // Constantes para las condiciones del juego
     const LIMITE_ESTIERCOL_INTERACCION = 3
@@ -35,6 +36,7 @@
     const CONDICION_FIN_JUEGO = 99
     const MAX_PRODUCTOS_MERCADO = 4
     const MAX_ITERACIONES_CAMBIO_PRODUCTOS = 5
+    const COSTE_COMPRAR_COMIDA = 100
 
 
     //Variables principales del estado inicial de la granja
@@ -151,6 +153,8 @@
                     felicidad.push("❤️")
                 }
                 alimentosDisponibles.pop()
+                gananciaMonetaria = Math.floor(Math.random() * (200 - 100 + 1)) + 100
+                dinero += gananciaMonetaria
 
                 alert("¡Has jugado con los animales 🐑! Su felicidad ha aumentado ❤️")
 
@@ -176,12 +180,18 @@
             // Opción 4 → Comprar comida
         } else if (opciones == "4") {
 
-            // Repone la comida hasta el máximo
-            while (alimentosDisponibles.length < MAX_ALIMENTOS) {
+            if (dinero < COSTE_COMPRAR_COMIDA) {
+                alert("No tiene suficiente dinero para comprar comida 😢")
+            } else {
 
-                alimentosDisponibles.push("🌾")
+                // Repone la comida hasta el máximo
+                while (alimentosDisponibles.length < MAX_ALIMENTOS) {
+
+                    alimentosDisponibles.push("🌾")
+                }
+                dinero -= COSTE_COMPRAR_COMIDA
+                alert("Has comprado comida. El almacén ahora está lleno 🌾🌾🌾🌾.")
             }
-            alert("Has comprado comida. El almacén ahora está lleno 🌾🌾🌾🌾.")
 
             // Opción 5 → Consultar información
         } else if (opciones == "5") {
@@ -235,6 +245,7 @@
                             alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
                         } else {
                             inventario.push(productosMercado[0])
+                            dinero -= preciosMercado[0]
                             alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
                         }
                     }
@@ -246,6 +257,7 @@
                             alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
                         } else {
                             inventario.push(productosMercado[1])
+                            dinero -= preciosMercado[1]
                             alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
                         }
                     }
@@ -257,6 +269,7 @@
                             alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
                         } else {
                             inventario.push(productosMercado[2])
+                            dinero -= preciosMercado[2]
                             alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
                         }
                     }
@@ -268,6 +281,7 @@
                             alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
                         } else {
                             inventario.push(productosMercado[3])
+                            dinero -= preciosMercado[3]
                             alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
                         }
                     }
@@ -291,6 +305,7 @@
                             alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
                         } else {
                             inventario.push(productosMercado[0])
+                            dinero -= preciosMercado[0]
                             alert(productosMercado[0] + "se ha añadido a tu inventario 😊")
                         }
                     }
@@ -302,6 +317,7 @@
                             alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
                         } else {
                             inventario.push(productosMercado[1])
+                            dinero -= preciosMercado[1]
                             alert(productosMercado[1] + "se ha añadido a tu inventario 😊")
                         }
                     }
@@ -313,6 +329,7 @@
                             alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
                         } else {
                             inventario.push(productosMercado[2])
+                            dinero -= preciosMercado[2]
                             alert(productosMercado[2] + "se ha añadido a tu inventario 😊")
                         }
                     }
@@ -324,6 +341,7 @@
                             alert("Ya tienes este objeto en tu inventario, no puedes comprarlo otra vez.")
                         } else {
                             inventario.push(productosMercado[3])
+                            dinero -= preciosMercado[3]
                             alert(productosMercado[3] + "se ha añadido a tu inventario 😊")
                         }
                     }
