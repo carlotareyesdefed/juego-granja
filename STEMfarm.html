@@ -10,11 +10,14 @@
     let animalesNacen = 0
     let animalesMueren = 0
     let totalAnimales = 0
+    let dinero = 0
     let nombreEstablo = prompt("Introduce el nombre que le quieras poner a tu establo:")
     let animalSano = true
-    let productosTotales = ["Bebedero de Agua 🚰", "Refugio para Animales 🛖", "Juguetes para Animales 🧸", "Malla de Sombra 🏖️", "Sistema de Riego 💧", "Herramientas de Limpieza 🧹", "Luz Solar Artificial 💡", "Cercado Mejorado 🚧"]
+    let productosTotales = ["Bebedero de Agua 🚰 - 200G", "Refugio para Animales 🛖 - 500G", "Juguetes para Animales 🧸 - 150G", "Malla de Sombra 🏖️ - 300G", "Sistema de Riego 💧 - 400G", "Herramientas de Limpieza 🧹 - 100G", "Luz Solar Artificial 💡 - 350G", "Cercado Mejorado 🚧 - 600G"]
     let productosMercado = []
     let numerosAleatorios = []
+    let inventario = []
+    let precioProductos = [200, 500, 150, 300, 400, 100, 350, 600]
 
     // Constantes para las condiciones del juego
     const LIMITE_ESTIERCOL_INTERACCION = 3
@@ -192,7 +195,15 @@
                     productosMercado.push(productosTotales[numeroAleatorio])
                     numerosAleatorios.push(numeroAleatorio)
                 }
+                alert("Elige uno de los siguientes productos: " + productosMercado)
+                for (let i = 0; i < precioProductos.length)
+                    if (dinero < precioProductos[i]) {
+                        alert("No tienes suficiente dinero, no puedes comprar ese producto 😢")
+                    } else {
+                        alert(productosMercado[i] + "se ha añadido a tu inventario 😊")
+                    }
             } else {
+
                 productosMercado
             }
 
