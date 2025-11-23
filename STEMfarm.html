@@ -14,6 +14,7 @@
     let animalSano = true
     let productosTotales = ["Bebedero de Agua 🚰", "Refugio para Animales 🛖", "Juguetes para Animales 🧸", "Malla de Sombra 🏖️", "Sistema de Riego 💧", "Herramientas de Limpieza 🧹", "Luz Solar Artificial 💡", "Cercado Mejorado 🚧"]
     let productosMercado = []
+    let numerosAleatorios = []
 
     // Constantes para las condiciones del juego
     const LIMITE_ESTIERCOL_INTERACCION = 3
@@ -27,6 +28,7 @@
     const CONDICION_ANIMALES_ENFERMOS = 4
     const CONDICION_FIN_JUEGO = 99
     const MAX_PRODUCTOS_MERCADO = 4
+    const MAX_ITERACIONES_CAMBIO_PRODUCTOS = 5
 
 
     //Variables principales del estado inicial de la granja
@@ -177,10 +179,23 @@
 
             // Opción 7 → Comprar productos
         } else {
-            for (i = 0; i < MAX_PRODUCTOS_MERCADO; i++) {
-                let numeroAleatorio = Math.floor(Math.random() * 9)
-                productosMercado.push(productosTotales[numeroAleatorio])
+            if (iteracion == MAX_ITERACIONES_CAMBIO_PRODUCTOS) {
+                for (let i = 0; i < MAX_PRODUCTOS_MERCADO; i++) {
+                    let numeroAleatorio = Math.floor(Math.random() * 9)
+
+                    for (let j = 0; j < MAX_PRODUCTOS_MERCADO; j++) {
+                        while (numeroAleatorio == numerosAleatorios[j]) {
+                            j = 0
+                            numeroAleatorio = Math.floor(Math.random() * 9)
+                        }
+                    }
+                    productosMercado.push(productosTotales[numeroAleatorio])
+                    numerosAleatorios.push(numeroAleatorio)
+                }
+            } else {
+                productosMercado
             }
+
         }
 
         // Muestro el estado actualizado de la granja tras cada acción
