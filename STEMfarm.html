@@ -67,14 +67,14 @@
     // Muestro el estado inicial de la granja
     alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales + "\nDinero: " + dinero + "G" + "\nInventario: " + inventario)
 
-    // Pido al jugador que elija una acción 
-    opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
-    while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5" && opciones != "6" && opciones != "7") {
-        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
-    }
-
     // Bucle principal del juego (se repite hasta que el número de animales llegue a 99)
     while (totalAnimales < CONDICION_FIN_JUEGO) {
+
+        // Pido al jugador que elija una opción
+        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
+        while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5" && opciones != "6" && opciones != "7") {
+            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
+        }
 
         // En cada iteración nacen entre 1 y 10 animales y mueren entre 1 y 5 animales.
         animalesNacen = (Math.floor(Math.random() * 10) + 1)
@@ -95,7 +95,7 @@
         // Estado de salud de los animales: cada 4 o más 💩 los animales enfermarán.
         if (establo.length >= CONDICION_ANIMALES_ENFERMOS) {
 
-            salud = "Los animales están enfermos."
+            salud = "Los animales están enfermos 😢"
             animalSano = false
         }
 
@@ -122,6 +122,7 @@
                         // Si se elige fruta 🍎
                     } else {
 
+                        // Si los animales están enfermos no se pueden alimentar
                         if (!animalSano) {
                             alert("Los animales están enfermos y no pueden comer fruta.")
 
@@ -145,17 +146,19 @@
             // Opción 2 → Jugar con los animales
         } else if (opciones == "2") {
 
-            // Solo se puede jugar si el establo tiene 3 o menos 💩 y si los animales están sanos
+            // Solo se puede jugar si el establo tiene 3 o menos 💩, si los animales están sanos y si hay comida
             if (establo.length <= LIMITE_ESTIERCOL_INTERACCION && animalSano) {
 
-                if (felicidad.length < MAX_FELICIDAD) {
-                    felicidad.push("❤️")
-                }
-                alimentosDisponibles.pop()
-                gananciaMonetaria = Math.floor(Math.random() * (200 - 100 + 1)) + 100
-                dinero += gananciaMonetaria
+                if (alimentosDisponibles.length == MIN_ALIMENTOS) {
+                    alert("No hay comida suficiente para jugar con los animales 😢")
 
-                alert("¡Has jugado con los animales 🐑! Su felicidad ha aumentado ❤️")
+                } else {
+                    if (felicidad.length < MAX_FELICIDAD) felicidad.push("❤️")
+                    alimentosDisponibles.pop()
+                    gananciaMonetaria = Math.floor(Math.random() * (200 - 100 + 1)) + 100
+                    dinero += gananciaMonetaria
+                    alert("¡Has jugado con los animales 🐑! Su felicidad ha aumentado ❤️")
+                }
 
             } else {
                 if (establo.length >= LIMITE_ESTIERCOL_INTERACCION) alert("El establo está demasiado sucio, debe limpiarlo antes de jugar con los animales.")
@@ -185,7 +188,6 @@
 
                 // Repone la comida hasta el máximo
                 while (alimentosDisponibles.length < MAX_ALIMENTOS) {
-
                     alimentosDisponibles.push("🌾")
                 }
                 dinero -= COSTE_COMPRAR_COMIDA
@@ -199,12 +201,14 @@
 
             // Opción 6 → Curar a los animales
         } else if (opciones == "6") {
-            if (establo.length == 0 && !animalSano) {
+            if (animalSano) {
+                alert("Los animales ya están sanos 😊")
+            } else if (establo.length > 0) {
+                alert("No puedes curar a los animales si el establo no está limpio 💩")
+            } else {
                 animalSano = true
                 salud = "¡Los animales están sanos!"
-                alert("¡Has curado a los animales!")
-            } else {
-                alert("Los animales ya están sanos, no puedes curarlos.")
+                alert("¡Has curado a los animales! 👩🏻‍⚕️")
             }
 
             // Opción 7 → Comprar productos
@@ -238,16 +242,16 @@
                 }
 
                 // Convertir a índice real del array
-                index = opcionProducto - 1
+                indiceArray = opcionProducto - 1
 
                 // Validación y compra
-                if (dinero < preciosMercado[index]) {
+                if (dinero < preciosMercado[indiceArray]) {
                     alert("No tienes suficiente dinero 😢")
-                } else if (inventario.includes(productosMercado[index])) {
+                } else if (inventario.includes(productosMercado[indiceArray])) {
                     alert("Ya tienes este objeto en tu inventario")
                 } else {
-                    inventario.push(productosMercado[index])
-                    dinero -= preciosMercado[index]
+                    inventario.push(productosMercado[indiceArray])
+                    dinero -= preciosMercado[indiceArray]
                     alert("Inventario: " + inventario)
                 }
 
@@ -269,25 +273,19 @@
                 indiceArray = opcionProducto - 1
 
                 // Validación y compra
-                if (dinero < preciosMercado[index]) {
+                if (dinero < preciosMercado[indiceArray]) {
                     alert("No tienes suficiente dinero 😢")
-                } else if (inventario.includes(productosMercado[index])) {
+                } else if (inventario.includes(productosMercado[indiceArray])) {
                     alert("Ya tienes este objeto en tu inventario")
                 } else {
-                    inventario.push(productosMercado[index])
-                    dinero -= preciosMercado[index]
+                    inventario.push(productosMercado[indiceArray])
+                    dinero -= preciosMercado[indiceArray]
                     alert("Inventario: " + inventario)
                 }
             }
         }
         // Muestro el estado actualizado de la granja tras cada acción
         alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales + "\nDinero: " + dinero + "G" + "\nInventario: " + inventario)
-
-        // Pido la siguiente acción del jugador
-        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
-        while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5" && opciones != "6" && opciones != "7") {
-            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
-        }
     }
     // Mensaje final cuando el juego finaliza
     alert("Gracias por jugar a STEMFarm 🎮. ¡Hasta la próxima!")
