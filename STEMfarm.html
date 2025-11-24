@@ -234,7 +234,7 @@
                 opcionProducto = parseInt(prompt("Elige uno de los siguientes productos: " + mensaje))
 
                 while (isNaN(opcionProducto) || opcionProducto < 1 || opcionProducto > productosMercado.length) {
-                    alert("Opción no válida, introduce una opción correcta. ")
+                    opcionProducto = parseInt(prompt("Opción no válida. Elige nuevamente:" + mensaje))
                 }
 
                 // Convertir a índice real del array
@@ -253,7 +253,7 @@
 
                 // Si no han pasado 5 iteraciones se sigue con los mismos productos
             } else {
-                
+
                 // El jugador elige un producto
                 mensaje = ""
                 for (let i = 0; i < productosMercado.length; i++) {
@@ -262,7 +262,7 @@
                 opcionProducto = parseInt(prompt("Elige uno de los siguientes productos: " + mensaje))
 
                 while (isNaN(opcionProducto) || opcionProducto < 1 || opcionProducto > productosMercado.length) {
-                    alert("Opción no válida, introduce una opción correcta. ")
+                    opcionProducto = parseInt(prompt("Opción no válida. Elige nuevamente:" + mensaje))
                 }
 
                 // Convertir a índice real del array
@@ -279,15 +279,14 @@
                     alert("Inventario: " + inventario)
                 }
             }
+        }
+        // Muestro el estado actualizado de la granja tras cada acción
+        alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales + "\nDinero: " + dinero + "G" + "\nInventario: " + inventario)
 
-            // Muestro el estado actualizado de la granja tras cada acción
-            alert("\nNivel de Felicidad de los Animales: " + felicidad + "\nNivel de Alimentos disponibles: " + alimentosDisponibles + "\nEstado del Establo: " + establo + "\nEstado de Salud: " + salud + "\nNúmero de Animales: " + totalAnimales + "\nDinero: " + dinero + "G" + "\nInventario: " + inventario)
-
-            // Pido la siguiente acción del jugador
-            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
-            while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5" && opciones != "6" && opciones != "7") {
-                opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
-            }
+        // Pido la siguiente acción del jugador
+        opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA 🛒 \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
+        while (opciones != "1" && opciones != "2" && opciones != "3" && opciones != "4" && opciones != "5" && opciones != "6" && opciones != "7") {
+            opciones = prompt("Elige una de las siguientes opciones: \n1 = 🥕 ALIMENTAR A LOS ANIMALES 🥕 \n2 = 🐑 JUGAR CON LOS ANIMALES 🐑 \n3 = 💩 LIMPIAR EL ESTABLO 💩 \n4 =  🛒 COMPRAR COMIDA  \n5 = ℹ️ CONSULTAR INFORMACIÓN ℹ️ \n6 = 👩🏻‍⚕️ CURAR A LOS ANIMALES 👩🏻‍⚕️ \n7 = 🛒 MERCADO 🛒")
         }
     }
     // Mensaje final cuando el juego finaliza
