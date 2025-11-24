@@ -4,23 +4,21 @@
     let opciones = ""
     let opcionesAlimento = ""
     let iteracion = 0
-    let index = 0
+    let indiceArray = 0
 
     //Variables de la granja
     let salud = "¡Los animales están sanos!"
     let animalesNacen = 0
     let animalesMueren = 0
     let totalAnimales = 0
-    let numeroAleatorio = 0
-    let dinero = 0
     let nombreEstablo = prompt("Introduce el nombre que le quieras poner a tu establo:")
     let animalSano = true
-    let productosTotales = ["Bebedero de Agua 🚰 - 200G", "Refugio para Animales 🛖 - 500G", "Juguetes para Animales 🧸 - 150G", "Malla de Sombra 🏖️ - 300G", "Sistema de Riego 💧 - 400G", "Herramientas de Limpieza 🧹 - 100G", "Luz Solar Artificial 💡 - 350G", "Cercado Mejorado 🚧 - 600G"]
     let productosMercado = []
-    let numerosAleatorios = []
+    let numerosProductosMercado = []
     let inventario = []
-    let precioProductos = [200, 500, 150, 300, 400, 100, 350, 600]
     let preciosMercado = []
+    let numeroProductosMercado = 0
+    let dinero = 0
     let opcionProducto = ""
     let mensaje = ""
     let gananciaMonetaria = 0
@@ -39,6 +37,8 @@
     const MAX_PRODUCTOS_MERCADO = 4
     const MAX_ITERACIONES_CAMBIO_PRODUCTOS = 5
     const COSTE_COMPRAR_COMIDA = 100
+    const PRODUCTOSTOTALES = ["Bebedero de Agua 🚰 - 200G", "Refugio para Animales 🛖 - 500G", "Juguetes para Animales 🧸 - 150G", "Malla de Sombra 🏖️ - 300G", "Sistema de Riego 💧 - 400G", "Herramientas de Limpieza 🧹 - 100G", "Luz Solar Artificial 💡 - 350G", "Cercado Mejorado 🚧 - 600G"]
+    const PRECIOPRODUCTOS = [200, 500, 150, 300, 400, 100, 350, 600]
 
 
     //Variables principales del estado inicial de la granja
@@ -54,14 +54,14 @@
 
     //Cuatro primeros productos del mercado
     for (let i = 0; i < MAX_PRODUCTOS_MERCADO; i++) {
-        numeroAleatorio = Math.floor(Math.random() * productosTotales.length)
+        numeroProductosMercado = Math.floor(Math.random() * PRODUCTOSTOTALES.length)
 
-        while (numerosAleatorios.includes(numeroAleatorio)) {
-            numeroAleatorio = Math.floor(Math.random() * productosTotales.length)
+        while (numerosProductosMercado.includes(numeroProductosMercado)) {
+            numeroProductosMercado = Math.floor(Math.random() * PRODUCTOSTOTALES.length)
         }
-        productosMercado.push(productosTotales[numeroAleatorio])
-        numerosAleatorios.push(numeroAleatorio)
-        preciosMercado.push(precioProductos[numeroAleatorio])
+        productosMercado.push(PRODUCTOSTOTALES[numeroProductosMercado])
+        numerosProductosMercado.push(numeroProductosMercado)
+        preciosMercado.push(PRECIOPRODUCTOS[numeroProductosMercado])
     }
 
     // Muestro el estado inicial de la granja
@@ -213,17 +213,17 @@
             // Si han pasado 5 iteraciones se cambian los productos
             if (iteracion % MAX_ITERACIONES_CAMBIO_PRODUCTOS == 0) {
                 productosMercado = []
-                numerosAleatorios = []
+                numerosProductosMercado = []
                 preciosMercado = []
                 for (let i = 0; i < MAX_PRODUCTOS_MERCADO; i++) {
-                    numeroAleatorio = Math.floor(Math.random() * productosTotales.length)
+                    numeroProductosMercado = Math.floor(Math.random() * PRODUCTOSTOTALES.length)
 
-                    while (numerosAleatorios.includes(numeroAleatorio)) {
-                        numeroAleatorio = Math.floor(Math.random() * productosTotales.length)
+                    while (numerosProductosMercado.includes(numeroProductosMercado)) {
+                        numeroProductosMercado = Math.floor(Math.random() * PRODUCTOSTOTALES.length)
                     }
-                    productosMercado.push(productosTotales[numeroAleatorio])
-                    numerosAleatorios.push(numeroAleatorio)
-                    preciosMercado.push(precioProductos[numeroAleatorio])
+                    productosMercado.push(PRODUCTOSTOTALES[numeroProductosMercado])
+                    numerosProductosMercado.push(numeroProductosMercado)
+                    preciosMercado.push(PRECIOPRODUCTOS[numeroProductosMercado])
                 }
 
                 // El jugador elige un producto
@@ -266,7 +266,7 @@
                 }
 
                 // Convertir a índice real del array
-                index = opcionProducto - 1
+                indiceArray = opcionProducto - 1
 
                 // Validación y compra
                 if (dinero < preciosMercado[index]) {
